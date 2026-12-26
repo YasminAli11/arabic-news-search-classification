@@ -6,7 +6,7 @@
 
 منصة ذكية للبحث في الأخبار العربية وتصنيفها وتلخيصها واكتشاف الأخبار المشابهة
 
-[Overview](#-overview) • [Features](#-features) • [Results](#-results) • [Getting started](#-getting-started) • [Documentation](docs/DOCUMENTATION.md) • [Team](#-team)
+[Overview](#-overview) • [Features](#-features) • [Results](#-results) • [Getting started](#-getting-started) • [Team](#-team)
 
 </div>
 
@@ -36,8 +36,6 @@ flowchart LR
 | **Similar News** | The closest articles to yours | TF-IDF + cosine similarity |
 | **Dataset Overview** | Category and split charts, sample records | |
 | **News Summarization** | A short summary of an article | mT5 XLSum by default |
-
-<!-- TODO: add app screenshots, e.g.  ![App](assets/app.png) -->
 
 ## 📚 Data
 
@@ -92,8 +90,6 @@ P@10 and NDCG@10 count a result as relevant if it shares the query's category. *
 | Lead-1 (baseline) | 14.29 | 3.19 | 11.27 |
 | **mT5 XLSum** | **28.77** | **13.06** | **25.02** |
 
-<p align="center"><img src="assets/summarization_rouge.png" width="650" alt="ROUGE scores on the validation sample"></p>
-
 ## 🚀 Getting started
 
 ### 1. Train and generate the files (Kaggle)
@@ -106,36 +102,63 @@ Download these from the notebook's **Output** tab:
 
 | From Kaggle | Put it in |
 |---|---|
-| `data/processed/sanad_clean.csv` | `data/processed/` |
-| contents of `arabert_full_finetuned/` | `.models/AraBERT/` |
+| `data/processed/sanad_clean.csv` | `streamlit_app/data/processed/` |
+| contents of `arabert_full_finetuned/` | `streamlit_app/.models/AraBERT/` |
 
 AraBERT is optional: without it, the app offers the two classical models.
 
 ### 3. Run the app
 
+Download the repository using **Code → Download ZIP** on GitHub, extract it, and open a terminal in the extracted repository root.
+
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+cd streamlit_app
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
 The first run is slower because the app preprocesses the articles, builds its indexes and downloads the summarization model.
 
+### 4. Configure secrets (if required)
+
+If the application uses Streamlit secrets, configure the required keys locally in `streamlit_app/.streamlit/secrets.toml`, using the key names expected by the application.
+
+For Streamlit Community Cloud, enter them in the app's Secrets settings instead.
+
+Never commit passwords, tokens, or API keys.
+
 ## 🗂️ Project structure
 
+```text
+arabic-news-search-classification/
+├── README.md
+├── Arabic_News_Search.ipynb
+└── streamlit_app/
+    ├── app.py
+    ├── preprocessing.py
+    ├── search_engine.py
+    ├── summarizer.py
+    ├── requirements.txt
+    ├── news.txt
+    ├── data/
+    │   └── processed/
+    ├── .models/
+    │   └── AraBERT/
+    └── .streamlit/
 ```
-├── app.py                                 # Streamlit interface
-├── preprocessing.py                       # Arabic text cleaning
-├── search_engine.py                       # TF-IDF and BM25
-├── summarizer.py                          # Summarization models
-├── Arabic_News_Search.ipynb               # Full pipeline, with outputs
-├── requirements.txt
-├── docs/DOCUMENTATION.md                  # Full project documentation
-├── assets/                                # Figures
-├── data/processed/                        # Generated, not committed
-└── .models/AraBERT/                       # Generated, not committed
-```
+
+- `Arabic_News_Search.ipynb`: Complete NLP pipeline, experiments and evaluation results.
+- `app.py`: Streamlit user interface and system integration.
+- `preprocessing.py`: Arabic text cleaning and normalization.
+- `search_engine.py`: TF-IDF and BM25 search methods.
+- `summarizer.py`: News summarization models.
+- `requirements.txt`: Required Python dependencies.
+- `news.txt`: News text file.
+- `data/`: Dataset and processed data files.
+- `.models/`: Optional generated model weights.
+- `.streamlit/`: Local Streamlit configuration, if needed.
+
+Generated data and model weights can be prepared using the notebook. Local secrets and Python cache files should not be committed.
 
 ## 👩‍💻 Team
 
